@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML Name Self Progeny Matching 2025 to 2002</title>
+  <style>
+    :root { --bg:#0b1220; --card:#121a2b; --ink:#e9eefb; --muted:#9fb0d1; --accent:#69b7ff; --ok:#36c370; --warn:#f0b429; --err:#ff6b6b; }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    .wrap{max-width:1200px;margin:32px auto;padding:0 16px}
+    h1{font-size:22px;margin:0 0 16px}
+    h2{font-size:16px;margin:24px 0 8px;color:var(--muted)}
+    .card{background:var(--card);border:1px solid #1f2a44;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    label{display:block;margin:8px 0 6px;color:var(--muted)}
+    select,input[type="number"],input[type="text"],input[type="range"]{width:100%;padding:10px;border-radius:10px;border:1px solid #30405f;background:#0f1627;color:var(--ink)}
+    .row{display:grid;gap:12px}
+    .g2{grid-template-columns:1fr 1fr}
+    .g3{grid-template-columns:repeat(3,1fr)}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid #2a3a5e;background:#16223b;color:var(--ink);cursor:pointer}
+    .btn.primary{background:linear-gradient(180deg,#1f7aff,#0066ff);border:none}
+    .btn:disabled{opacity:.5;cursor:not-allowed}
+    .hint{color:var(--muted);font-size:12px;margin-top:6px}
+    table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px}
+    th,td{border-bottom:1px solid #253356;padding:8px;text-align:left;vertical-align:top}
+    th{position:sticky;top:0;background:#0f1627;z-index:1}
+    .badge{display:inline-block;padding:4px 8px;border-radius:999px;background:#10213a;color:var(--muted);border:1px solid #2a3a5e;font-size:11px}
+    .grid-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .footer{margin:20px 0;color:var(--muted);font-size:12px}
+    .pill{padding:6px 10px;border:1px solid #2a3a5e;border-radius:999px;display:inline-flex;gap:8px;align-items:center}
+    .alert{display:none;margin-bottom:12px;border:1px solid #5a1e24;background:#2a0f12;color:#ffb4b4;padding:10px;border-radius:10px}
+    .alert.show{display:block}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>HTML Name Self Progeny Matching 2025 to 2002</h1>
+    <div id="alert" class="alert"></div>
+
+    <div class="card">
+      <div class="row g2">
+        <div>
+          <label>Upload 2025 file</label>
+          <input id="file2025" type="file" accept=".xlsx,.xls,.csv">
+          <div class="hint">Expected: Elector's Name_2025, Relative Name_2025, Hno_2025, Part_No_2025…</div>
+        </div>
+        <div>
+          <label>Upload 2002 file</label>
+          <input id="file2002" type="file" accept=".xlsx,.xls,.csv">
+          <div class="hint">Expected: Elector_NAME_2002, RELATIVE_FIRST_NAME_2002, House_No_2002…</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Mapping & Rules</h2>
+      <div class="row g3">
+        <div>
+          <label>2025: Elector name column</label>
+          <select id="c25_elect"></select>
+        </div>
+        <div>
+          <label>2025: Relative name column</label>
+          <select id="c25_rel"></select>
+        </div>
+        <div>
+          <label>2025: House number column</label>
+          <select id="c25_house"></select>
+        </div>
+        <div>
+          <label>2025: Part number column</label>
+          <select id="c25_part"></select>
+        </div>
+        <div>
+          <label>2002: Elector name column</label>
+          <select id="c02_elect"></select>
+        </div>
+        <div>
+          <label>2002: Relative first name column</label>
+          <select id="c02_rel"></select>
+        </div>
+        <div>
+          <label>2002: House number column</label>
+          <select id="c02_house"></select>
+        </div>
+      </div>
+      <div class="row g3" style="margin-top:8px">
+        <div>
+          <label>House match</label>
+          <select id="houseMode">
+            <option value="exact">Exact (full string)</option>
+            <option value="tol" selected>± Tolerance (numeric + same prefix)</option>
+          </select>
+          <div class="hint">Exact: full house string same. Tolerance: same prefix, number within ± range.</div>
+        </div>
+        <div>
+          <label>House tolerance (±)</label>
+          <input id="houseTol" type="number" min="0" value="1">
+          <div class="hint">Used only when House match = Tolerance.</div>
+        </div>
+        <div>
+          <label>Require both name matches?</label>
+          <select id="bothNames">
+            <option value="yes" selected>Yes (not used)</option>
+            <option value="either">Either one</option>
+          </select>
+          <div class="hint">Logic uses only Relative_2025 ↔ Elector_2002.</div>
+        </div>
+      </div>
+      <div class="row g3" style="margin-top:8px">
+        <div>
+          <label>Name match mode (Rel 2025 ↔ Elector 2002)</label>
+          <select id="relMode">
+            <option value="exact" selected>Exact (case-insensitive)</option>
+            <option value="fuzzy">Fuzzy (similarity ≥ threshold)</option>
+          </select>
+          <div class="hint">Relative Name_2025 vs Elector_NAME_2002.</div>
+        </div>
+        <div>
+          <label>Extra mode (not used)</label>
+          <select id="electMode">
+            <option value="exact" selected>Exact</option>
+            <option value="fuzzy">Fuzzy</option>
+          </select>
+          <div class="hint">Kept for compatibility; matching me use nahi hota.</div>
+        </div>
+        <div>
+          <label>Fuzzy threshold (0–100)</label>
+          <input id="nameThresh" type="range" min="50" max="100" value="85">
+          <div class="hint">Higher = stricter (used only in Fuzzy mode).</div>
+        </div>
+      </div>
+      <div class="row g3" style="margin-top:8px">
+        <div>
+          <label>2025 Part filter (optional)</label>
+          <input id="part25Filter" type="text" placeholder="e.g. 1,2,5-8">
+          <div class="hint">Comma list / ranges (1,2,5-8). Works with 01 / 1A etc.</div>
+        </div>
+      </div>
+      <div class="grid-actions" style="margin-top:12px">
+        <button id="run" class="btn primary" disabled>Run Matching</button>
+        <button id="download" class="btn" disabled>Download Excel</button>
+        <button id="downloadPdf" class="btn" disabled>Download PDF (Key Fields)</button>
+        <span id="counts" class="pill"><span>Ready</span></span>
+      </div>
+      <div class="row g3" style="margin-top:8px">
+        <div>
+          <label>PDF sort by</label>
+          <select id="pdfSort">
+            <option value="2025" selected>Always Part_2025 + Serial_2025</option>
+          </select>
+          <div class="hint">Sorting is fixed: Part_2025, then Serial_2025 ascending.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Preview</h2>
+      <div id="preview"></div>
+    </div>
+
+    <div class="footer">
+      <div class="hint">Exact mode: full house string compare (D/47 ≠ B-47). Tolerance: same prefix, numeric ± range.</div>
+      <div class="hint">Offline use: download xlsx.full.min.js and adjust script src to local if needed.</div>
+    </div>
+  </div>
+
+  <!-- libs -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+
+  <!-- app -->
+  <script>
+  (function(){
+    "use strict";
+    var $ = function(sel){ return document.querySelector(sel); };
+    var alertBox = $('#alert');
+    function showErr(msg){ alertBox.textContent = msg; alertBox.className = 'alert show'; }
+    window.onerror = function(message, source, lineno, colno){ showErr('Script error: ' + message + ' at ' + lineno + ':' + colno); };
+
+    var f25 = $('#file2025');
+    var f02 = $('#file2002');
+    var runBtn = $('#run');
+    var dlBtn = $('#download');
+    var pdfBtn = $('#downloadPdf');
+    var pdfSort = $('#pdfSort');
+    var countsEl = $('#counts');
+    var previewEl = $('#preview');
+
+    var c25Elect = $('#c25_elect');
+    var c25Rel = $('#c25_rel');
+    var c25House = $('#c25_house');
+    var c25Part  = $('#c25_part');
+    var c02Elect = $('#c02_elect');
+    var c02Rel = $('#c02_rel');
+    var c02House = $('#c02_house');
+
+    var houseMode = $('#houseMode');
+    var houseTol = $('#houseTol');
+    var bothNames = $('#bothNames'); // not used in logic now
+    var electMode = $('#electMode'); // not used
+    var relMode = $('#relMode');
+    var nameThresh = $('#nameThresh');
+    var part25Filter = $('#part25Filter');
+
+    var D25 = { headers: [], rows: [] };
+    var D02 = { headers: [], rows: [] };
+    var MATCHED = [];
+
+    function normalize(str){ return (str==null ? '' : String(str)).trim().toUpperCase(); }
+    function firstInt(s){ var m = (s==null ? '' : String(s)).match(/\d+/); return m ? parseInt(m[0],10) : null; }
+
+    // House normalize (for exact mode)
+    function normHouse(str){
+      if(str == null) return '';
+      var s = String(str).toUpperCase().trim();
+      s = s.replace(/\s+/g, ' ');
+      s = s.replace(/-/g, '/');
+      return s;
+    }
+
+    // House prefix (for tolerance prefix match)
+    function housePrefix(str){
+      if(!str) return '';
+      var s = String(str).toUpperCase().trim();
+      var m = s.match(/^[A-Z]+/);
+      return m ? m[0] : '';
+    }
+
+    // Fuzzy helpers
+    function lev(a,b){
+      a = normalize(a); b = normalize(b);
+      var m = a.length, n = b.length; if(!m && !n) return 1; if(!m || !n) return 0;
+      var dp = Array(n+1); for(var j=0;j<=n;j++) dp[j]=j;
+      for(var i=1;i<=m;i++){
+        var prev = dp[0]; dp[0]=i;
+        for(var j=1;j<=n;j++){
+          var temp = dp[j];
+          if(a[i-1]===b[j-1]) dp[j]=prev; else dp[j]=Math.min(prev+1, dp[j]+1, dp[j-1]+1);
+          prev = temp;
+        }
+      }
+      var dist = dp[n];
+      return 1 - dist/Math.max(m,n);
+    }
+    function tokenSim(a,b){
+      a = normalize(a); b = normalize(b);
+      var sa = new Set(a.split(/\s+/).filter(Boolean));
+      var sb = new Set(b.split(/\s+/).filter(Boolean));
+      if(sa.size===0 && sb.size===0) return 1; if(sa.size===0 || sb.size===0) return 0;
+      var inter=0; sa.forEach(function(t){ if(sb.has(t)) inter++; });
+      var uni = new Set([].concat(Array.from(sa), Array.from(sb))).size;
+      return inter/uni;
+    }
+    function nameScore(a,b){ return Math.max( tokenSim(a,b), lev(a,b) ); }
+
+    function enableIfReady(){ runBtn.disabled = !(D25.headers.length && D02.headers.length); }
+
+    function safeRead(file){
+      return new Promise(function(resolve, reject){
+        if(!file){ reject(new Error('No file selected')); return; }
+        file.arrayBuffer().then(function(data){
+          try {
+            var wb = XLSX.read(data, { type: 'array' });
+            var ws = wb.Sheets[wb.SheetNames[0]];
+            var json = XLSX.utils.sheet_to_json(ws, { defval: '', raw: false });
+            var headers = json.length ? Object.keys(json[0]) : [];
+            resolve({ headers: headers, rows: json });
+          } catch(e){ reject(e); }
+        }).catch(function(err){ reject(err); });
+      });
+    }
+
+    function fillSelect(sel, headers, preferred){
+      sel.innerHTML = headers.map(function(h){ return '<option value="' + h + '">' + h + '</option>'; }).join('');
+      var idx = headers.findIndex(function(h){ return normalize(h) === normalize(preferred); });
+      sel.value = idx >= 0 ? headers[idx] : (headers[0] || '');
+    }
+
+    function populate(){
+      fillSelect(c25Elect, D25.headers, "Elector's Name_2025");
+      fillSelect(c25Rel,   D25.headers, "Relative Name_2025");
+      fillSelect(c25House, D25.headers, "Hno_2025");
+      fillSelect(c25Part,  D25.headers, "Part_No_2025");
+      fillSelect(c02Elect, D02.headers, "Elector_NAME_2002");
+      fillSelect(c02Rel,   D02.headers, "RELATIVE_FIRST_NAME_2002");
+      fillSelect(c02House, D02.headers, "House_No_2002");
+    }
+
+    f25.addEventListener('change', function(){
+      alertBox.className='alert';
+      safeRead(f25.files[0]).then(function(r){
+        D25=r; populate(); enableIfReady();
+        countsEl.innerHTML='<span class="badge">2025 loaded</span>';
+      }).catch(function(e){ showErr('Failed to read 2025 file: ' + e.message); });
+    });
+    f02.addEventListener('change', function(){
+      alertBox.className='alert';
+      safeRead(f02.files[0]).then(function(r){
+        D02=r; populate(); enableIfReady();
+        countsEl.innerHTML='<span class="badge">2002 loaded</span>';
+      }).catch(function(e){ showErr('Failed to read 2002 file: ' + e.message); });
+    });
+
+    function renderTable(rows, maxRows){
+      if(maxRows===undefined) maxRows=200;
+      if(!rows.length){ previewEl.innerHTML = '<div class="hint">No matches yet.</div>'; return; }
+      var headers = Object.keys(rows[0]);
+      var th = headers.map(function(h){ return '<th>' + h + '</th>'; }).join('');
+      var tr = rows.slice(0,maxRows).map(function(r){
+        return '<tr>' + headers.map(function(h){ return '<td>' + (r[h]==null?'':r[h]) + '</td>'; }).join('') + '</tr>';
+      }).join('');
+      var more = rows.length>maxRows ? '<div class="hint">Showing ' + maxRows + ' of ' + rows.length + ' rows…</div>' : '';
+      previewEl.innerHTML = '<div class="hint">' + rows.length + ' matched rows</div><div style="overflow:auto;max-height:60vh"><table><thead><tr>' + th + '</tr></thead><tbody>' + tr + '</tbody></table></div>' + more;
+    }
+
+    function groupCounts(rows){
+      var map = new Map();
+      function keyOf(r){ return (r.Elector_2025 || '') + '||' + (r.House_2025 || ''); }
+      rows.forEach(function(r){ var k = keyOf(r); map.set(k, (map.get(k)||0)+1); });
+      var out=[]; map.forEach(function(n,k){ var p=k.split('||'); out.push({ Elector_2025:p[0], House_2025:p[1], Matches_2002:n }); });
+      out.sort(function(a,b){ return b.Matches_2002 - a.Matches_2002; });
+      return out;
+    }
+
+    // Build house index on 2002 (numeric part)
+    function buildHouseIndex(rows, colHouse){
+      var idx = new Map();
+      rows.forEach(function(r){
+        var h = firstInt(r[colHouse]);
+        if(h==null) return;
+        if(!idx.has(h)) idx.set(h, []);
+        idx.get(h).push(r);
+      });
+      return idx;
+    }
+
+    // Part filter helpers
+    function numPart(v){ var m=(v==null? '' : String(v)).match(/[0-9]+/); return m? parseInt(m[0],10) : null; }
+    function parsePartFilter(str){
+      var raw = (str||'').split(',').map(function(t){return t.trim();}).filter(Boolean);
+      var spec = { numbers:new Set(), ranges:[] };
+      raw.forEach(function(tok){
+        var m = tok.match(/^([0-9]+)\s*-\s*([0-9]+)$/);
+        if(m){
+          var a=parseInt(m[1],10), b=parseInt(m[2],10);
+          if(a>b){ var t=a;a=b;b=t; }
+          spec.ranges.push([a,b]);
+          return;
+        }
+        var n = tok.match(/[0-9]+/);
+        if(n){ spec.numbers.add(parseInt(n[0],10)); }
+      });
+      return spec;
+    }
+    function partMatches(val, spec){
+      if(!spec) return true;
+      var n = numPart(val);
+      if(spec.numbers.has(n)) return true;
+      for(var i=0;i<spec.ranges.length;i++){
+        var a=spec.ranges[i][0], b=spec.ranges[i][1];
+        if(n>=a && n<=b) return true;
+      }
+      return spec.numbers.size===0 && spec.ranges.length===0;
+    }
+
+    runBtn.addEventListener('click', function(){
+      try{
+        alertBox.className='alert';
+        var k25e = c25Elect.value, k25r = c25Rel.value, k25h = c25House.value, k25p = c25Part.value;
+        var k02e = c02Elect.value, k02r = c02Rel.value, k02h = c02House.value;
+        var tol = Math.max(0, parseInt(houseTol.value||'1',10));
+        var modeH = houseMode.value; // exact | tol
+        var modeR = relMode.value;   // exact | fuzzy
+        var thresh = parseInt(nameThresh.value||'85',10)/100;
+
+        var idx2002 = buildHouseIndex(D02.rows, k02h);
+
+        MATCHED = [];
+        var scanned=0, kept=0;
+
+        var spec = parsePartFilter(part25Filter.value);
+        var d25Rows = (spec.numbers.size||spec.ranges.length)
+          ? D25.rows.filter(function(r){ return partMatches(r[k25p], spec); })
+          : D25.rows.slice();
+
+        countsEl.innerHTML = '<span class="badge">2025 after part filter: ' + d25Rows.length + '</span>';
+
+        d25Rows.forEach(function(row25){
+          scanned++;
+          var num25 = firstInt(row25[k25h]);
+          if(num25==null) return;
+
+          var candidateHouses = [];
+          if(modeH==='exact'){
+            candidateHouses=[num25];
+          } else {
+            for(var d=-tol; d<=tol; d++){ candidateHouses.push(num25+d); }
+          }
+
+          var candidates=[];
+          candidateHouses.forEach(function(h){
+            var a = idx2002.get(h);
+            if(a) candidates = candidates.concat(a);
+          });
+          if(!candidates.length) return;
+
+          var rel25 = row25[k25r];
+
+          candidates.forEach(function(row02){
+
+            // TOLERANCE MODE: same prefix required
+            if(modeH === 'tol'){
+              var p25 = housePrefix(row25[k25h]);
+              var p02 = housePrefix(row02[k02h]);
+              if(p25 !== p02) return;
+            }
+
+            // EXACT MODE: full string normalized match
+            if(modeH === 'exact'){
+              var hStr25 = normHouse(row25[k25h]);
+              var hStr02 = normHouse(row02[k02h]);
+              if(hStr25 !== hStr02) return;
+            }
+
+            // NAME CONDITION: Relative_2025 vs Elector_2002
+            var okName;
+            if(modeR==='exact') {
+              okName = normalize(rel25) === normalize(row02[k02e]);
+            } else {
+              okName = nameScore(rel25, row02[k02e]) >= thresh;
+            }
+            if(!okName) return;
+
+            var out={};
+            out.Elector_2025  = row25[k25e];
+            out.Relative_2025 = row25[k25r];
+            out.House_2025    = row25[k25h];
+            out.Elector_2002  = row02[k02e];
+            out.Relative_2002 = row02[k02r];
+            out.House_2002    = row02[k02h];
+
+            D25.headers.forEach(function(h){ out['2025_'+h] = row25[h]; });
+            D02.headers.forEach(function(h){ out['2002_'+h] = row02[h]; });
+
+            MATCHED.push(out);
+            kept++;
+          });
+        });
+
+        countsEl.innerHTML += ' <span class="badge">Scanned: ' + scanned + '</span> <span class="badge" style="color:#36c370;border-color:#2a5e3b">Matched: ' + kept + '</span>';
+        renderTable(MATCHED);
+        dlBtn.disabled = MATCHED.length === 0;
+        pdfBtn.disabled = MATCHED.length === 0;
+      } catch(e){ showErr('Run failed: ' + e.message); }
+    });
+
+    dlBtn.addEventListener('click', function(){
+      try{
+        if(!MATCHED.length) return;
+        var ws1 = XLSX.utils.json_to_sheet(MATCHED);
+        var counts = groupCounts(MATCHED);
+        var ws2 = XLSX.utils.json_to_sheet(counts);
+        var wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws1, 'Matches_All_Fields');
+        XLSX.utils.book_append_sheet(wb, ws2, 'Counts_By_2025');
+        XLSX.writeFile(wb, 'ProgenyLinks_2025_2002.xlsx');
+      } catch(e){ showErr('Download failed: ' + e.message); }
+    });
+
+    // ===== PDF Export (Key Fields) =====
+    function keyLike(obj, mustPrefix, candidates){
+      var keys = Object.keys(obj);
+      var pref = mustPrefix ? mustPrefix.toUpperCase() : '';
+      for(var i=0;i<keys.length;i++){
+        var k = keys[i];
+        var KU = k.toUpperCase();
+        if(pref && KU.indexOf(pref)!==0) continue;
+        for(var j=0;j<candidates.length;j++){
+          if(KU.indexOf(candidates[j].toUpperCase()) !== -1) return k;
+        }
+      }
+      return null;
+    }
+
+    function buildPdfRows(){
+      if(!MATCHED.length) return {headers:[], rows:[]};
+      var r0 = MATCHED[0];
+
+      // 2025 columns
+      var k25_ac   = keyLike(r0,'2025_',['AC_NO','AC NO','ASSEMBLY']);
+      var k25_part = keyLike(r0,'2025_',['PART_NO','PART']);
+      var k25_ser  = keyLike(r0,'2025_',['SERIAL_NO','SR_NO','SNO','SL NO','SERIAL']);
+      var k25_name = keyLike(r0,'2025_',['ELECTOR\'S NAME','ELECTOR_NAME','NAME']);
+      var k25_epic = keyLike(r0,'2025_',['EPIC_NO','EPIC']);
+      var k25_rel  = keyLike(r0,'2025_',['RELATIVE NAME_2025','RELATIVE NAME','RELATIVE_NAME','RELATION','GUARDIAN']);
+      var k25_hno  = keyLike(r0,'2025_',['HNO_2025','HNO','HOUSE']);
+
+      // 2002 columns
+      var k02_ac   = keyLike(r0,'2002_',['AC_NO','AC NO','ASSEMBLY']);
+      var k02_part = keyLike(r0,'2002_',['PART_NO','PART']);
+      var k02_ser  = keyLike(r0,'2002_',['SERIAL_NO','SR_NO','SNO','SL NO','SERIAL']);
+      var k02_name = keyLike(r0,'2002_',['ELECTOR_NAME','NAME']);
+      var k02_epic = keyLike(r0,'2002_',['EPIC_NO','EPIC']);
+      var k02_hno  = keyLike(r0,'2002_',['HOUSE_NO','HOUSE','HNO']);
+
+      function val(row, k){ return k ? row[k] : ''; }
+
+      var rows = MATCHED.map(function(r){
+        return {
+          ac25:   val(r,k25_ac),
+          part25: val(r,k25_part),
+          ser25:  val(r,k25_ser),
+          name25: val(r,k25_name),
+          epic25: val(r,k25_epic),
+          rel25:  val(r,k25_rel),
+          hno25:  val(r,k25_hno),
+          ac02:   val(r,k02_ac),
+          part02: val(r,k02_part),
+          ser02:  val(r,k02_ser),
+          name02: val(r,k02_name),
+          epic02: val(r,k02_epic),
+          hno02:  val(r,k02_hno)
+        };
+      });
+
+      function toNum(x){
+        var m = String(x||'').match(/\d+/);
+        return m ? parseInt(m[0],10) : null;
+      }
+
+      // Sort by Part_2025, then Serial_2025
+      rows.sort(function(a,b){
+        var pA = toNum(a.part25);
+        var pB = toNum(b.part25);
+        if(pA==null && pB==null) return 0;
+        if(pA==null) return 1;
+        if(pB==null) return -1;
+        if(pA !== pB) return pA - pB;
+
+        var sA = toNum(a.ser25);
+        var sB = toNum(b.ser25);
+        if(sA==null && sB==null) return 0;
+        if(sA==null) return 1;
+        if(sB==null) return -1;
+        return sA - sB;
+      });
+
+      var headers = [
+        {header:'AC_2025',             dataKey:'ac25'},
+        {header:'Part_2025',           dataKey:'part25'},
+        {header:'Serial_2025',         dataKey:'ser25'},
+        {header:'Name_2025',           dataKey:'name25'},
+        {header:'EPIC_2025',           dataKey:'epic25'},
+        {header:'Relative Name_2025',  dataKey:'rel25'},
+        {header:'Hno_2025',            dataKey:'hno25'},
+        {header:'AC_2002',             dataKey:'ac02'},
+        {header:'Part_2002',           dataKey:'part02'},
+        {header:'Serial_2002',         dataKey:'ser02'},
+        {header:'Name_2002',           dataKey:'name02'},
+        {header:'EPIC_2002',           dataKey:'epic02'},
+        {header:'House_2002',          dataKey:'hno02'}
+      ];
+
+      return {headers:headers, rows:rows};
+    }
+
+    pdfBtn.addEventListener('click', function(){
+      if(!MATCHED.length) return;
+      var built = buildPdfRows();
+      if(!built.rows.length){ showErr('PDF build failed: no rows.'); return; }
+      var doc = new jspdf.jsPDF({orientation:'landscape', unit:'pt', format:'a4'});
+      doc.setFontSize(10);
+      doc.text('2025 ↔ 2002 Matches (Key Fields)', 40, 28);
+      doc.autoTable({
+        head:[ built.headers.map(function(h){ return h.header; }) ],
+        body: built.rows.map(function(r){ return built.headers.map(function(h){ return r[h.dataKey]; }); }),
+        startY: 40,
+        styles: { fontSize: 9, cellPadding: 4, textColor: [0, 0, 0] },
+        headStyles: { fillColor: [255, 255, 255], textColor: [0, 0, 0], fontStyle: 'bold' },
+        alternateRowStyles: { fillColor: [255, 255, 255] }
+      });
+      doc.save('Matches_KeyFields.pdf');
+    });
+
+    document.addEventListener('DOMContentLoaded', function(){
+      countsEl.innerHTML='<span>Ready</span>';
+    });
+  })();
+  </script>
+</body>
+</html>
